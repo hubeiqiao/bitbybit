@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Audio files - users can only access their own recordings
+    match /users/{userId}/audio/{allPaths=**} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == userId
+        && (resource == null || resource.size < 50 * 1024 * 1024) // 50MB limit
+        && (request.resource == null || request.resource.contentType.matches('audio/.*'));
+    }
+    
+    // User can upload/download their own transcripts
+    match /users/{userId}/transcripts/{allPaths=**} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == userId
+        && (resource == null || resource.size < 1 * 1024 * 1024) // 1MB limit
+        && (request.resource == null || request.resource.contentType == 'application/json');
+    }
+    
+    // Generated TTS files - users can only access their own
+    match /users/{userId}/tts/{allPaths=**} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == userId
+        && (resource == null || resource.size < 20 * 1024 * 1024) // 20MB limit
+        && (request.resource == null || request.resource.contentType.matches('audio/.*'));
+    }
+  }
+}

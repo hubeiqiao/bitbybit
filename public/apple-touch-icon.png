@@ -1,0 +1,7 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="64" fill="#2563eb"/>
+  <path d="M256 128c-70.7 0-128 57.3-128 128s57.3 128 128 128 128-57.3 128-128S326.7 128 256 128zm0 192c-35.3 0-64-28.7-64-64s28.7-64 64-64 64 28.7 64 64-28.7 64-64 64z" fill="white"/>
+  <circle cx="256" cy="256" r="32" fill="#2563eb"/>
+  <path d="M200 180h112c11.05 0 20 8.95 20 20v112c0 11.05-8.95 20-20 20H200c-11.05 0-20-8.95-20-20V200c0-11.05 8.95-20 20-20z" fill="white" opacity="0.2"/>
+  <text x="256" y="420" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="48" font-weight="bold">SPEAK</text>
+</svg>
